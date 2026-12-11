@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Farmer Dashboard')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro d-flex justify-content-between align-items-center">
+            <div>
+                <div class="section-eyebrow">Farm records</div>
+                <h4 class="mb-0" style="font-family: var(--font-display);">Welcome, <span th:text="${user.fullName}">Farmer</span></h4>
+            </div>
+            <button id="darkModeToggle" class="btn btn-outline-secondary btn-sm"><i class="bi bi-moon-stars"></i></button>
+        </div>
+
+        <div class="p-4">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a th:href="@{/farmer/farms/new}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-plus-circle"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">Register a farm</h6>
+                        <p class="text-muted small mb-0">Add a new farm location and soil profile.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a th:href="@{/farmer/crops/new}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-flower1"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">Register a crop</h6>
+                        <p class="text-muted small mb-0">Log seed, fertilizer and cultivation details.</p>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a th:href="@{/farmer/harvests/new}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-basket"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">Record a harvest</h6>
+                        <p class="text-muted small mb-0">Mints a product code, QR code, and signed block.</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-agro p-4 mt-4">
+                <div class="section-eyebrow mb-1">Inbox</div>
+                <h6 class="mb-3" style="font-family: var(--font-display);">Recent notifications</h6>
+                <ul class="list-group list-group-flush" th:if="${notifications != null and !notifications.isEmpty()}">
+                    <li class="list-group-item px-0" th:each="n : ${notifications}">
+                        <strong th:text="${n.title}"></strong> — <span class="text-muted" th:text="${n.message}"></span>
+                    </li>
+                </ul>
+                <p class="text-muted small mb-0" th:if="${notifications == null or notifications.isEmpty()}">Nothing here yet — your farm activity will show up as it happens.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

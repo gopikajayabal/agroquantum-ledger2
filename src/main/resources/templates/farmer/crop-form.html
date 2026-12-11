@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Register crop')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Farm records</div><h4 class="mb-0" style="font-family: var(--font-display);">Register crop</h4></div>
+        <div class="p-4">
+            <div class="card-agro p-4" style="max-width:720px;">
+                <form th:action="@{/farmer/crops}" th:object="${cropDto}" method="post">
+                    <div class="mb-3"><label class="form-label">Farm</label>
+                        <select th:field="*{farmId}" class="form-select" required>
+                            <option value="">Select farm</option>
+                            <option th:each="f : ${farms}" th:value="${f.id}" th:text="${f.farmName}"></option>
+                        </select>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Crop name</label>
+                            <input type="text" th:field="*{cropName}" class="form-control" required/></div>
+                        <div class="col-md-6"><label class="form-label">Crop variety</label>
+                            <input type="text" th:field="*{cropVariety}" class="form-control"/></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Seed type</label>
+                            <input type="text" th:field="*{seedType}" class="form-control"/></div>
+                        <div class="col-md-6"><label class="form-label">Seed source</label>
+                            <input type="text" th:field="*{seedSource}" class="form-control"/></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Sowing date</label>
+                            <input type="date" th:field="*{sowingDate}" class="form-control"/></div>
+                        <div class="col-md-6"><label class="form-label">Expected harvest date</label>
+                            <input type="date" th:field="*{expectedHarvestDate}" class="form-control"/></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Fertilizer details</label>
+                        <textarea th:field="*{fertilizerDetails}" class="form-control" rows="2"></textarea></div>
+                    <div class="mb-3"><label class="form-label">Pesticide details</label>
+                        <textarea th:field="*{pesticideDetails}" class="form-control" rows="2"></textarea></div>
+                    <div class="mb-3"><label class="form-label">Irrigation details</label>
+                        <textarea th:field="*{irrigationDetails}" class="form-control" rows="2"></textarea></div>
+                    <div class="mb-3"><label class="form-label">Cultivation method</label>
+                        <input type="text" th:field="*{cultivationMethod}" class="form-control" placeholder="Organic / Conventional / Hydroponic"/></div>
+                    <button type="submit" class="btn btn-agro w-100">Save crop</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

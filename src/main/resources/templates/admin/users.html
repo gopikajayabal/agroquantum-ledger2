@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Manage users')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Control room</div><h4 class="mb-0" style="font-family: var(--font-display);">Manage users</h4></div>
+        <div class="p-4">
+            <div class="mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <a th:href="@{/admin/users}" class="btn btn-sm" th:classappend="${selectedRole == null} ? 'btn-agro' : 'btn-outline-success'">All</a>
+                    <a th:each="r : ${roles}" th:href="@{/admin/users(role=${r})}" class="btn btn-sm"
+                       th:classappend="${selectedRole == r} ? 'btn-agro' : 'btn-outline-success'" th:text="${r}"></a>
+                </div>
+                <div>
+                    <a th:href="@{/admin/reports/users/pdf}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>PDF report</a>
+                    <a th:href="@{/admin/reports/users/excel}" class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Excel export</a>
+                </div>
+            </div>
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0">
+                    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                    <tr th:each="u : ${users}">
+                        <td class="fw-semibold" th:text="${u.fullName}"></td>
+                        <td th:text="${u.email}"></td>
+                        <td><span class="badge badge-block" th:text="${u.role}"></span></td>
+                        <td>
+                            <span class="badge" th:classappend="${!u.approved ? 'bg-warning text-dark' : (u.enabled ? 'bg-success' : 'bg-secondary')}"
+                                  th:text="${!u.approved ? 'Pending approval' : (u.enabled ? 'Active' : 'Disabled')}"></span>
+                        </td>
+                        <td>
+                            <form th:if="${u.enabled}" th:action="@{'/admin/users/' + ${u.id} + '/disable'}" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger">Disable</button>
+                            </form>
+                            <form th:unless="${u.enabled}" th:action="@{'/admin/users/' + ${u.id} + '/enable'}" method="post" class="d-inline">
+                                <button class="btn btn-sm btn-outline-success">Enable</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

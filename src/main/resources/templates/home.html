@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Home')}"></div>
+<body>
+<nav th:replace="~{fragments/public-navbar :: public-navbar}"></nav>
+
+<!-- HERO: the thesis is a ledger entry itself, not a stock photo -->
+<section class="hero-agro">
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="hero-eyebrow"><i class="bi bi-record-circle"></i> Block #000482 just settled</span>
+                <h1>Every harvest becomes a permanent, signed record.</h1>
+                <p class="lead">Farmers, distributors and retailers each add a signed entry to one
+                    shared ledger. Nothing gets edited after the fact — only appended, hashed, and linked to
+                    what came before it.</p>
+                <div class="d-flex gap-3 mt-4">
+                    <a th:href="@{/register}" class="btn btn-agro btn-lg">Open a ledger account</a>
+                    <a th:href="@{/about}" class="btn btn-outline-light btn-lg" style="border-radius: var(--radius-sm);">How it works</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="rounded-4 overflow-hidden shadow-lg mb-3" style="aspect-ratio: 640/420;">
+                    <img th:src="@{/images/hero-field.svg}" alt="Illustration of farmland with a blockchain node chain arcing overhead" class="w-100 h-100" style="object-fit:cover;"/>
+                </div>
+                <div class="hero-ledger-card" style="transform: rotate(-1.2deg) translateY(-40px); margin-left: auto; max-width: 340px;">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <div class="section-eyebrow">Batch record</div>
+                            <div class="mono fw-semibold" style="font-size:0.95rem;">PRD-BATCH-8841042</div>
+                        </div>
+                        <span class="stamp" style="width:56px; height:56px; font-size:0.5rem;">
+                            <i class="bi bi-check-lg stamp-icon" style="font-size:1rem;"></i>Verified
+                        </span>
+                    </div>
+                    <table class="table table-sm mb-0" style="font-size:0.85rem;">
+                        <tbody>
+                        <tr><td class="text-muted">Crop</td><td class="text-end fw-semibold">Alphonso Mango</td></tr>
+                        <tr><td class="text-muted">Stage</td><td class="text-end"><span class="badge badge-block">RETAIL</span></td></tr>
+                        <tr><td class="text-muted">Signature</td><td class="text-end mono">ML-DSA · valid</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT IT DOES -->
+<section class="container py-5 my-4">
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="feature-icon-box mb-3"><i class="bi bi-link-45deg"></i></div>
+            <h5 style="font-family: var(--font-display); font-size:1.1rem;">Append-only ledger</h5>
+            <p class="text-muted small">Every action — harvest, processing, shipment, sale — writes one new block.
+                Nothing already recorded can be quietly changed.</p>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-icon-box mb-3"><i class="bi bi-shield-lock"></i></div>
+            <h5 style="font-family: var(--font-display); font-size:1.1rem;">Quantum-resistant signing</h5>
+            <p class="text-muted small">ML-KEM key exchange and ML-DSA signatures protect every transaction against
+                both today's and tomorrow's attackers.</p>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-icon-box mb-3"><i class="bi bi-qr-code"></i></div>
+            <h5 style="font-family: var(--font-display); font-size:1.1rem;">One scan, full history</h5>
+            <p class="text-muted small">Customers scan the batch QR code and see the complete farm-to-shelf journey,
+                no account required.</p>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-icon-box mb-3"><i class="bi bi-diagram-3"></i></div>
+            <h5 style="font-family: var(--font-display); font-size:1.1rem;">Built for every role</h5>
+            <p class="text-muted small">Farmers, distributors, retailers and shoppers each
+                get a workspace scoped to what they do — distributor and retailer accounts are set up by an admin.</p>
+        </div>
+    </div>
+</section>
+
+<!-- THE CHAIN OF CUSTODY: real sequence, so numbering is earned here -->
+<section class="py-5" style="background: var(--parchment-deep); border-top: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line);">
+    <div class="container py-4">
+        <div class="section-eyebrow mb-2">Chain of custody</div>
+        <h2 class="mb-4" style="font-size:1.9rem;">One product, four signed hand-offs.</h2>
+        <div class="journey-strip mb-5">
+            <img th:src="@{/images/journey.svg}" alt="Diagram of a product moving from farmer to distributor to retailer to customer" class="w-100"/>
+        </div>
+        <div class="row g-4">
+            <div class="col">
+                <div class="ledger-card h-100">
+                    <div class="mono section-eyebrow mb-2">01</div>
+                    <h6 class="fw-semibold">Farmer</h6>
+                    <p class="text-muted small mb-0">Registers the farm, crop and harvest. A product code and QR are minted.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="ledger-card h-100">
+                    <div class="mono section-eyebrow mb-2">02</div>
+                    <h6 class="fw-semibold">Distributor</h6>
+                    <p class="text-muted small mb-0">Cleans, sorts, packages and quality-tests, then logs vehicle, driver and GPS route through to delivery.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="ledger-card h-100">
+                    <div class="mono section-eyebrow mb-2">03</div>
+                    <h6 class="fw-semibold">Retailer</h6>
+                    <p class="text-muted small mb-0">Receives stock, sets shelf price, and records the eventual sale.</p>
+                </div>
+            </div>
+            <div class="col">
+                <div class="ledger-card h-100">
+                    <div class="mono section-eyebrow mb-2">04</div>
+                    <h6 class="fw-semibold">Customer</h6>
+                    <p class="text-muted small mb-0">Scans the QR, reads the full chain, rates the product.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 my-4 text-center" style="max-width: 620px;">
+    <div class="section-eyebrow mb-2">Get started</div>
+    <h2 class="mb-3" style="font-size:1.9rem;">Your first ledger entry is one form away.</h2>
+    <p class="text-muted mb-4">Registering issues you an ML-KEM key pair and an ML-DSA signing key pair
+        automatically — every block you create afterward is signed with them.</p>
+    <a th:href="@{/register}" class="btn btn-agro btn-lg">Create your account</a>
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Customer Dashboard')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Shopper</div><h4 class="mb-0" style="font-family: var(--font-display);">Welcome, <span th:text="${user.fullName}"></span></h4></div>
+        <div class="p-4">
+            <div class="alert alert-warning" th:if="${pendingSaleCount > 0}">
+                <strong th:text="${pendingSaleCount}"></strong> purchase confirmation(s) need your review.
+                <a th:href="@{/customer/sales}" class="alert-link">Review now</a>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <a th:href="@{/customer/search}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-search"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">Search products</h6>
+                        <p class="text-muted small mb-0">Find products available at retail.</p>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-agro p-4 h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-qr-code-scan"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">Scan a QR code</h6>
+                        <p class="text-muted small mb-0">Use your phone camera on any product's QR code to open
+                            its full farm-to-shelf journey — no login required.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <a th:href="@{/customer/sales}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-bag-check"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">Purchase confirmations</h6>
+                        <p class="text-muted small mb-0">Review and confirm or decline sales requested by retailers.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

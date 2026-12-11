@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Available deliveries')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Retail</div><h4 class="mb-0" style="font-family: var(--font-display);">Available deliveries</h4></div>
+        <div class="p-4">
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0" th:if="${!shipments.isEmpty()}">
+                    <thead><tr><th>Product code</th><th>Distributor</th><th>Destination</th><th>Warehouse</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="shipment : ${shipments}">
+                        <td class="mono" th:text="${shipment.product.productCode}"></td>
+                        <td th:text="${shipment.distributor.fullName}"></td>
+                        <td th:text="${shipment.destination}"></td>
+                        <td th:text="${shipment.warehouse}"></td>
+                        <td><a th:href="@{'/retailer/receive/' + ${shipment.product.productCode}}" class="btn btn-sm btn-agro">Receive</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" th:if="${shipments.isEmpty()}">
+                    <img th:src="@{/images/empty-state.svg}" alt=""/>
+                    <p class="empty-state-title">Nothing to receive</p>
+                    <p>Delivered shipments assigned to your retailer account will show up here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

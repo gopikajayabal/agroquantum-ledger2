@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Farmer registration')}"></div>
+<body>
+<div class="row g-0 auth-shell">
+    <div class="col-lg-5 d-none d-lg-block auth-art-pane">
+        <img th:src="@{/images/auth-panel.svg}" alt="Illustration of a ledger book, a verification seal, and a signing key"/>
+        <div class="auth-art-caption">
+            <span class="section-eyebrow">Farmer account</span>
+            <h3>Register your farm, then trace every batch you grow.</h3>
+            <p>An ML-KEM key pair and an ML-DSA signing key pair are generated the moment you register —
+                every block you create afterward is signed with them.</p>
+        </div>
+    </div>
+    <div class="col-lg-7 auth-form-pane">
+        <div style="max-width:640px; width:100%;">
+            <a th:href="@{/}" class="d-inline-block mb-4 text-decoration-none">
+                <span style="font-family: var(--font-display); font-weight:600; color: var(--ink);">AgroQuantum<span style="color:var(--harvest);">Ledger</span></span>
+            </a>
+            <span class="section-eyebrow">New ledger account</span>
+            <h2 class="mt-1 mb-1" style="font-size:1.7rem;">Farmer registration</h2>
+            <p class="text-muted small mb-4">Not a farmer? <a th:href="@{/register}">Choose a different account type</a>.</p>
+
+            <div class="alert alert-danger py-2 small" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+            <form th:action="@{/register/farmer}" th:object="${registerRequest}" method="post" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full name</label>
+                        <input type="text" th:field="*{fullName}" class="form-control" required/>
+                        <div class="text-danger small mt-1" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" th:field="*{email}" class="form-control" required/>
+                        <div class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Mobile number</label>
+                        <input type="text" th:field="*{mobileNumber}" class="form-control" required/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Farm / organization name</label>
+                        <input type="text" th:field="*{organization}" class="form-control"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Password</label>
+                        <input type="password" th:field="*{password}" class="form-control" required/>
+                        <div class="text-danger small mt-1" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Confirm password</label>
+                        <input type="password" th:field="*{confirmPassword}" class="form-control" required/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Government ID</label>
+                        <input type="text" th:field="*{governmentId}" class="form-control"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Profile photo</label>
+                        <input type="file" name="profilePhoto" class="form-control"/>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Address</label>
+                        <input type="text" th:field="*{address}" class="form-control"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">State</label>
+                        <input type="text" th:field="*{state}" class="form-control"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">District</label>
+                        <input type="text" th:field="*{district}" class="form-control"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Country</label>
+                        <input type="text" th:field="*{country}" class="form-control"/>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Postal code</label>
+                        <input type="text" th:field="*{postalCode}" class="form-control"/>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-agro w-100 mt-4">Create farmer account</button>
+            </form>
+            <p class="text-center small mt-3 mb-0 text-muted">Already have an account? <a th:href="@{/login}">Log in</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

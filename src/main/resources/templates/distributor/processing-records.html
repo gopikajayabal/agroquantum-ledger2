@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Processing records')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Processing &amp; distribution</div><h4 class="mb-0" style="font-family: var(--font-display);">My processing records</h4></div>
+        <div class="p-4">
+            <div class="alert alert-success py-2 small" th:if="${param.processed}">Processing recorded and a new blockchain block was appended.</div>
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0" th:if="${!records.isEmpty()}">
+                    <thead><tr><th>Product</th><th>Packaging</th><th>Quality test</th><th>Expiry</th></tr></thead>
+                    <tbody>
+                    <tr th:each="r : ${records}">
+                        <td class="mono" th:text="${r.product.productCode}"></td>
+                        <td th:text="${r.packagingType}"></td>
+                        <td th:text="${r.qualityTestResult}"></td>
+                        <td th:text="${r.expiryDate}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" th:if="${records.isEmpty()}">
+                    <img th:src="@{/images/empty-state.svg}" alt=""/>
+                    <p class="empty-state-title">No processing records yet</p>
+                    <p>Records you create will appear here alongside their blockchain block.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Blockchain explorer')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro d-flex justify-content-between align-items-center">
+            <div><div class="section-eyebrow">Control room</div><h4 class="mb-0" style="font-family: var(--font-display);">Blockchain explorer</h4></div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge fs-6" th:classappend="${validation.valid} ? 'bg-success' : 'bg-danger'"
+                      th:text="${validation.message}"></span>
+                <a th:href="@{/admin/reports/blockchain/pdf}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>PDF report</a>
+            </div>
+        </div>
+        <div class="p-4">
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0 small" th:if="${!blocks.isEmpty()}">
+                    <thead><tr><th>#</th><th>Time</th><th>Product</th><th>Type</th><th>By</th><th>Hash</th><th>Prev hash</th></tr></thead>
+                    <tbody>
+                    <tr th:each="b : ${blocks}">
+                        <td th:text="${b.blockId}"></td>
+                        <td th:text="${b.timestamp}"></td>
+                        <td><a class="mono" th:href="@{'/admin/blockchain/product/' + ${b.productCode}}" th:text="${b.productCode}"></a></td>
+                        <td><span class="badge badge-block" th:text="${b.transactionType}"></span></td>
+                        <td th:text="${b.user.fullName} + ' (' + ${b.userRole} + ')'"></td>
+                        <td><code th:text="${#strings.abbreviate(b.currentHash, 20)}"></code></td>
+                        <td><code th:text="${#strings.abbreviate(b.previousHash, 20)}"></code></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" th:if="${blocks.isEmpty()}">
+                    <img th:src="@{/images/empty-state.svg}" alt=""/>
+                    <p class="empty-state-title">The chain is empty</p>
+                    <p>The first block will appear here as soon as any farmer records a harvest.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

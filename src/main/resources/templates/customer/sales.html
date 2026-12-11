@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Purchase confirmations')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Shopper</div><h4 class="mb-0" style="font-family: var(--font-display);">Purchase confirmations</h4></div>
+        <div class="p-4">
+            <div class="alert alert-success py-2 small" th:if="${param.confirmed}">Purchase confirmed. The product sale was recorded on the blockchain.</div>
+            <div class="alert alert-info py-2 small" th:if="${param.declined}">Purchase request declined. The product remains available.</div>
+            <div class="card-agro p-3" th:if="${!saleRequests.isEmpty()}">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Product</th><th>Retailer</th><th>Quantity</th><th>Unit price</th><th>Total cost</th><th>Requested</th><th>Decision</th></tr></thead>
+                        <tbody>
+                        <tr th:each="request : ${saleRequests}">
+                            <td class="mono" th:text="${request.product.productCode}"></td>
+                            <td th:text="${request.retailer.fullName}"></td>
+                            <td th:text="${request.quantity}"></td>
+                            <td th:text="${#numbers.formatDecimal(request.sellingPrice, 1, 2)}"></td>
+                            <td th:text="${#numbers.formatDecimal(request.totalPrice, 1, 2)}"></td>
+                            <td th:text="${request.requestedAt}"></td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <form th:action="@{'/customer/sales/' + ${request.id} + '/confirm'}" method="post">
+                                        <button class="btn btn-sm btn-agro">Confirm purchase</button>
+                                    </form>
+                                    <form th:action="@{'/customer/sales/' + ${request.id} + '/decline'}" method="post">
+                                        <button class="btn btn-sm btn-outline-secondary">Decline</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-agro empty-state" th:if="${saleRequests.isEmpty()}">
+                <img th:src="@{/images/empty-state.svg}" alt=""/>
+                <p class="empty-state-title">No purchase confirmations</p>
+                <p>Retailer sale requests will appear here. Products are not marked sold unless you confirm.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

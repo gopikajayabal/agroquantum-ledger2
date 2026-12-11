@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('My inventory')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Retail</div><h4 class="mb-0" style="font-family: var(--font-display);">My inventory</h4></div>
+        <div class="p-4">
+            <div class="alert alert-success py-2 small" th:if="${param.received}">Product received into inventory and blockchain updated.</div>
+            <div class="alert alert-info py-2 small" th:if="${requestSent}">Confirmation requested with the selected quantity and calculated total. Stock is updated after the customer confirms.</div>
+            <div class="alert alert-danger py-2 small" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0" th:if="${!inventory.isEmpty()}">
+                    <thead><tr><th>Product</th><th>Unit price</th><th>Available</th><th>Shelf</th><th>Request sale</th></tr></thead>
+                    <tbody>
+                    <tr th:each="i : ${inventory}">
+                        <td class="mono" th:text="${i.product.productCode}"></td>
+                        <td th:text="${#numbers.formatDecimal(i.sellingPrice, 1, 2)}"></td>
+                        <td th:text="${availableQuantities[i.id]}"></td>
+                        <td th:text="${i.shelfLocation}"></td>
+                        <td>
+                            <form th:if="${i.product.currentStage.name() != 'SOLD' and availableQuantities[i.id] > 0}"
+                                  th:action="@{'/retailer/sell/' + ${i.id}}" method="post">
+                                <label class="visually-hidden" th:for="${'customer-email-' + i.id}">Registered customer email</label>
+                                <input th:id="${'customer-email-' + i.id}" type="email" name="customerEmail"
+                                       class="form-control form-control-sm mb-2" placeholder="Customer account email" required/>
+                                <label class="form-label small mb-1" th:for="${'quantity-' + i.id}">Quantity (available: <span th:text="${availableQuantities[i.id]}"></span>)</label>
+                                <input th:id="${'quantity-' + i.id}" class="form-control form-control-sm mb-2 sale-quantity"
+                                       type="number" name="quantity" min="1" th:max="${availableQuantities[i.id]}"
+                                       value="1" required th:data-unit-price="${i.sellingPrice}"
+                                       th:data-total-target="${'total-cost-' + i.id}"/>
+                                <div class="small mb-2">Total cost: <strong th:id="${'total-cost-' + i.id}"
+                                    th:text="${#numbers.formatDecimal(i.sellingPrice, 1, 2)}"></strong></div>
+                                <button class="btn btn-sm btn-outline-success">Request customer confirmation</button>
+                            </form>
+                            <span class="badge text-bg-secondary" th:if="${i.product.currentStage.name() == 'SOLD'}">Sold</span>
+                            <span class="badge text-bg-secondary" th:if="${i.product.currentStage.name() != 'SOLD' and availableQuantities[i.id] == 0}">All stock reserved</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" th:if="${inventory.isEmpty()}">
+                    <img th:src="@{/images/empty-state.svg}" alt=""/>
+                    <p class="empty-state-title">No inventory yet</p>
+                    <p>Receive a delivered product to add it to your shelf.</p>
+                </div>
+            </div>
+            <div class="card-agro p-3 mt-4" th:if="${!saleRequests.isEmpty()}">
+                <h6 class="mb-3">Customer confirmations</h6>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Product</th><th>Customer</th><th>Quantity</th><th>Unit price</th><th>Total cost</th><th>Status</th><th>Requested</th></tr></thead>
+                        <tbody>
+                        <tr th:each="request : ${saleRequests}">
+                            <td class="mono" th:text="${request.product.productCode}"></td>
+                            <td th:text="${request.customer.fullName}"></td>
+                            <td th:text="${request.quantity}"></td>
+                            <td th:text="${#numbers.formatDecimal(request.sellingPrice, 1, 2)}"></td>
+                            <td th:text="${#numbers.formatDecimal(request.totalPrice, 1, 2)}"></td>
+                            <td th:text="${request.status}"></td>
+                            <td th:text="${request.requestedAt}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelectorAll(".sale-quantity").forEach(function (input) {
+        function updateTotal() {
+            const unitPriceInCents = Math.round(Number(input.dataset.unitPrice) * 100);
+            const totalInCents = unitPriceInCents * Number(input.value || 0);
+            document.getElementById(input.dataset.totalTarget).textContent = (totalInCents / 100).toFixed(2);
+        }
+        input.addEventListener("input", updateTotal);
+        updateTotal();
+    });
+</script>
+</body>
+</html>

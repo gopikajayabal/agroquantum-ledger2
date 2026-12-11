@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Log in')}"></div>
+<body>
+<div class="row g-0 auth-shell">
+    <div class="col-lg-6 auth-form-pane">
+        <div style="max-width:380px; width:100%;">
+            <a th:href="@{/}" class="d-inline-block mb-4 text-decoration-none">
+                <span style="font-family: var(--font-display); font-weight:600; color: var(--ink);">AgroQuantum<span style="color:var(--harvest);">Ledger</span></span>
+            </a>
+            <span class="section-eyebrow">Ledger access</span>
+            <h2 class="mt-1 mb-4" style="font-size:1.7rem;">Log in</h2>
+
+            <div class="alert alert-success py-2 small" th:if="${param.registered}">Registration successful. Please log in.</div>
+            <div class="alert alert-info py-2 small" th:if="${param.pendingApproval}">Registration submitted. You can log in after an administrator approves your distributor or retailer account.</div>
+            <div class="alert alert-success py-2 small" th:if="${param.resetSuccess}">Password reset. Please log in with your new password.</div>
+            <div class="alert alert-info py-2 small" th:if="${param.logout}">You have been logged out.</div>
+            <div class="alert alert-warning py-2 small" th:if="${param.expired}">Your session expired. Please log in again.</div>
+            <div class="alert alert-danger py-2 small" th:if="${param.error}">Invalid email or password.</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="username" class="form-control" required autofocus/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" required/>
+                </div>
+                <div class="d-flex justify-content-end mb-3">
+                    <a th:href="@{/forgot-password}" class="small">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn btn-agro w-100">Log in</button>
+            </form>
+            <p class="text-center small mt-3 mb-0 text-muted">No account yet? <a th:href="@{/register}">Register</a></p>
+        </div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block auth-art-pane">
+        <img th:src="@{/images/auth-panel.svg}" alt="Illustration of a ledger book, a verification seal, and a signing key"/>
+        <div class="auth-art-caption">
+            <span class="section-eyebrow">Every login is scoped</span>
+            <h3>One account, one role, one signing key.</h3>
+            <p>Registration issues your ML-KEM and ML-DSA key pairs automatically — they're what sign every
+                block you create from here on.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="100%" height="100%">
+  <defs>
+    <clipPath id="frame"><rect x="0" y="0" width="640" height="520" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="640" height="520" fill="#12211A"/>
+
+    <!-- sky wash -->
+    <rect width="640" height="520" fill="#1C2B22"/>
+
+    <!-- sun -->
+    <circle cx="486" cy="128" r="58" fill="#C68A34" opacity="0.9"/>
+    <circle cx="486" cy="128" r="58" fill="none" stroke="#F7F2E7" stroke-opacity="0.15" stroke-width="1"/>
+
+    <!-- far hill -->
+    <path d="M0,300 C120,250 220,270 320,255 C420,240 540,270 640,240 L640,520 L0,520 Z" fill="#25402C"/>
+    <!-- mid hill -->
+    <path d="M0,360 C110,320 240,345 340,325 C460,300 560,335 640,310 L640,520 L0,520 Z" fill="#2F5233"/>
+    <!-- near hill -->
+    <path d="M0,420 C130,390 260,415 360,400 C470,382 560,410 640,392 L640,520 L0,520 Z" fill="#1F3A24"/>
+
+    <!-- crop rows on near hill -->
+    <g stroke="#C68A34" stroke-width="2" stroke-linecap="round" opacity="0.55">
+      <line x1="60" y1="452" x2="60" y2="438"/>
+      <line x1="90" y1="450" x2="90" y2="434"/>
+      <line x1="120" y1="452" x2="120" y2="440"/>
+      <line x1="150" y1="449" x2="150" y2="432"/>
+      <line x1="180" y1="452" x2="180" y2="438"/>
+      <line x1="210" y1="450" x2="210" y2="434"/>
+      <line x1="240" y1="452" x2="240" y2="440"/>
+      <line x1="270" y1="449" x2="270" y2="432"/>
+      <line x1="300" y1="451" x2="300" y2="437"/>
+      <line x1="330" y1="449" x2="330" y2="433"/>
+    </g>
+
+    <!-- blockchain node chain arcing across the sky -->
+    <path d="M60,190 C160,120 260,230 360,150 C440,90 500,170 580,120" fill="none" stroke="#F7F2E7" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <g>
+      <circle cx="60" cy="190" r="9" fill="#E3EEEE"/>
+      <circle cx="60" cy="190" r="9" fill="none" stroke="#245C63" stroke-width="2"/>
+      <circle cx="222" cy="176" r="9" fill="#E3EEEE"/>
+      <circle cx="222" cy="176" r="9" fill="none" stroke="#245C63" stroke-width="2"/>
+      <circle cx="360" cy="150" r="9" fill="#E3EEEE"/>
+      <circle cx="360" cy="150" r="9" fill="none" stroke="#245C63" stroke-width="2"/>
+      <circle cx="470" cy="118" r="9" fill="#E3EEEE"/>
+      <circle cx="470" cy="118" r="9" fill="none" stroke="#245C63" stroke-width="2"/>
+      <circle cx="580" cy="120" r="11" fill="#C68A34"/>
+      <circle cx="580" cy="120" r="11" fill="none" stroke="#F7F2E7" stroke-width="1.5"/>
+    </g>
+
+    <!-- small barn silhouette -->
+    <g transform="translate(96,362)">
+      <polygon points="0,40 40,10 80,40" fill="#12211A"/>
+      <rect x="8" y="40" width="64" height="46" fill="#12211A"/>
+      <rect x="32" y="60" width="16" height="26" fill="#2F5233"/>
+    </g>
+  </g>
+  <rect x="1" y="1" width="638" height="518" rx="23" fill="none" stroke="#DDD2B8" stroke-opacity="0.25"/>
+</svg>

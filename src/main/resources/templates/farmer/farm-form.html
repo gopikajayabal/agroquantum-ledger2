@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Register farm')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Farm records</div><h4 class="mb-0" style="font-family: var(--font-display);">Register farm</h4></div>
+        <div class="p-4">
+            <div class="card-agro p-4" style="max-width:640px;">
+                <form th:action="@{/farmer/farms}" th:object="${farmDto}" method="post">
+                    <div class="mb-3"><label class="form-label">Farm name</label>
+                        <input type="text" th:field="*{farmName}" class="form-control" required/></div>
+                    <div class="mb-3"><label class="form-label">Farm location</label>
+                        <input type="text" th:field="*{farmLocation}" class="form-control"/></div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">State</label>
+                            <input type="text" th:field="*{state}" class="form-control"/></div>
+                        <div class="col-md-6"><label class="form-label">District</label>
+                            <input type="text" th:field="*{district}" class="form-control"/></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Area (acres)</label>
+                            <input type="number" step="0.01" th:field="*{areaInAcres}" class="form-control"/></div>
+                        <div class="col-md-6"><label class="form-label">Soil type</label>
+                            <input type="text" th:field="*{soilType}" class="form-control"/></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Irrigation source</label>
+                        <input type="text" th:field="*{irrigationSource}" class="form-control"/></div>
+                    <div class="mb-3"><label class="form-label">Farm registration number</label>
+                        <input type="text" th:field="*{farmRegistrationNumber}" class="form-control"/></div>
+                    <button type="submit" class="btn btn-agro w-100">Save farm</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Incoming crops')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Processing &amp; distribution</div><h4 class="mb-0" style="font-family: var(--font-display);">Incoming crops</h4></div>
+        <div class="p-4">
+            <div class="alert alert-success py-2 small" th:if="${successMessage}" th:text="${successMessage}"></div>
+            <div class="alert alert-danger py-2 small" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0" th:if="${!products.isEmpty()}">
+                    <thead><tr><th>Product code</th><th>Stage</th><th>Farmer</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="p : ${products}">
+                        <td class="mono" th:text="${p.productCode}"></td>
+                        <td><span class="badge badge-block" th:text="${p.currentStage}"></span></td>
+                        <td th:text="${p.currentHolderEmail}"></td>
+                        <td>
+                            <form th:action="@{'/distributor/purchase-requests/' + ${p.productCode}}" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Request farmer approval</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" th:if="${products.isEmpty()}">
+                    <img th:src="@{/images/empty-state.svg}" alt=""/>
+                    <p class="empty-state-title">Nothing incoming</p>
+                    <p>Harvested crops awaiting processing will show up here.</p>
+                </div>
+            </div>
+
+            <div class="card-agro p-3 mt-4">
+                <h5 class="mb-3" style="font-family: var(--font-display);">My purchase requests</h5>
+                <table class="table align-middle mb-0" th:if="${!purchaseRequests.isEmpty()}">
+                    <thead><tr><th>Product</th><th>Farmer</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="r : ${purchaseRequests}">
+                        <td class="mono" th:text="${r.product.productCode}"></td>
+                        <td th:text="${r.farmer.fullName}"></td>
+                        <td th:text="${r.requestedAt}"></td>
+                        <td><span class="badge badge-block" th:text="${r.status}"></span></td>
+                        <td>
+                            <a th:if="${r.status.name() == 'APPROVED' and r.product.currentStage.name() == 'HARVESTED'}"
+                               th:href="@{'/distributor/process/' + ${r.product.productCode}}"
+                               class="btn btn-sm btn-agro">Receive &amp; process</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p class="text-muted small mb-0" th:if="${purchaseRequests.isEmpty()}">You have not requested any products yet.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

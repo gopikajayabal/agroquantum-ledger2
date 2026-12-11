@@ -1,0 +1,34 @@
+<footer th:fragment="footer" class="footer-agro text-light py-5 mt-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="display-serif mb-2" style="font-size:1.2rem;">AgroQuantum<span style="color:var(--harvest);">Ledger</span></h5>
+                <p class="text-white-50 small">Every harvest, shipment and sale recorded as a signed, hash-linked
+                    entry — verifiable by anyone, alterable by no one.</p>
+            </div>
+            <div class="col-md-2">
+                <h6 class="fw-semibold small text-uppercase" style="letter-spacing:0.05em; font-size:0.75rem; color: rgba(247,242,231,0.5);">Company</h6>
+                <ul class="list-unstyled small mt-2">
+                    <li class="mb-1"><a th:href="@{/about}" class="footer-link">About</a></li>
+                    <li class="mb-1"><a th:href="@{/services}" class="footer-link">Services</a></li>
+                    <li class="mb-1"><a th:href="@{/contact}" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="fw-semibold small text-uppercase" style="letter-spacing:0.05em; font-size:0.75rem; color: rgba(247,242,231,0.5);">Platform</h6>
+                <ul class="list-unstyled small mt-2">
+                    <li class="mb-1"><a th:href="@{/login}" class="footer-link">Log in</a></li>
+                    <li class="mb-1"><a th:href="@{/register}" class="footer-link">Register</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="fw-semibold small text-uppercase" style="letter-spacing:0.05em; font-size:0.75rem; color: rgba(247,242,231,0.5);">Security</h6>
+                <p class="text-white-50 small mt-2 mb-0 font-mono" style="font-size:0.78rem; line-height:1.7;">
+                    SHA-256 hashing<br/>ML-KEM key exchange<br/>ML-DSA signatures<br/>Role-based access control
+                </p>
+            </div>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.1);"/>
+        <p class="text-center text-white-50 small mb-0">&copy; 2026 AgroQuantum Ledger. All rights reserved.</p>
+    </div>
+</footer>

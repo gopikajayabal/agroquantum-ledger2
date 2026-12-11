@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Admin Dashboard')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro d-flex justify-content-between align-items-center">
+            <div>
+                <div class="section-eyebrow">Control room</div>
+                <h4 class="mb-0" style="font-family: var(--font-display);">Admin Dashboard</h4>
+            </div>
+            <button id="darkModeToggle" class="btn btn-outline-secondary btn-sm"><i class="bi bi-moon-stars"></i></button>
+        </div>
+
+        <div class="p-4">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-people"></i></div>
+                        <div><div class="stat-label">Total users</div><div class="stat-value" th:text="${stats.totalUsers}"></div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+                        <div><div class="stat-label">Products tracked</div><div class="stat-value" th:text="${stats.totalProducts}"></div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-link-45deg"></i></div>
+                        <div><div class="stat-label">Blockchain blocks</div><div class="stat-value" th:text="${stats.totalBlocks}"></div></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi bi-person-check"></i></div>
+                        <div><div class="stat-label">Pending approvals</div><div class="stat-value" th:text="${stats.pendingApprovals}"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card-agro p-4">
+                        <div class="section-eyebrow mb-1">Composition</div>
+                        <h6 class="mb-3" style="font-family: var(--font-display);">Users by role</h6>
+                        <canvas id="rolesChart" height="180"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-agro p-4 d-flex flex-column">
+                        <div class="section-eyebrow mb-1">Integrity</div>
+                        <h6 class="mb-3" style="font-family: var(--font-display);">Blockchain health</h6>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="stamp" th:classappend="${stats.blockchainValid} ? '' : 'stamp-invalid'" style="width:76px; height:76px; font-size:0.6rem;">
+                                <i class="bi stamp-icon" th:classappend="${stats.blockchainValid} ? 'bi-check-lg' : 'bi-x-lg'" style="font-size:1.2rem;"></i>
+                                <span th:text="${stats.blockchainValid} ? 'Valid' : 'Broken'"></span>
+                            </span>
+                            <p class="text-muted small mb-0">Every block's previous-hash link and ML-DSA
+                                signature is re-verified on demand.</p>
+                        </div>
+                        <button class="btn btn-agro mt-auto" onclick="validateBlockchain()">
+                            <i class="bi bi-arrow-repeat me-1"></i>Re-validate chain now
+                        </button>
+                        <a th:href="@{/admin/blockchain}" class="btn btn-outline-success mt-2">Open blockchain explorer</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-agro p-4 mt-4">
+                <div class="section-eyebrow mb-1">Downloads</div>
+                <h6 class="mb-3" style="font-family: var(--font-display);">Reports</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/admin/reports/users/pdf}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>Users — PDF</a>
+                    <a th:href="@{/admin/reports/users/excel}" class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Users — Excel</a>
+                    <a th:href="@{/admin/reports/blockchain/pdf}" class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>Blockchain — PDF</a>
+                    <a th:href="@{/admin/reports/products/excel}" class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Products — Excel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+<script th:inline="javascript">
+    const ctx = document.getElementById('rolesChart');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Farmers', 'Distributors', 'Retailers', 'Customers'],
+            datasets: [{
+                data: [
+                    /*[[${stats.totalFarmers}]]*/ 0,
+                    /*[[${stats.totalDistributors}]]*/ 0,
+                    /*[[${stats.totalRetailers}]]*/ 0,
+                    /*[[${stats.totalCustomers}]]*/ 0
+                ],
+                backgroundColor: ['#2F5233', '#245C63', '#9C6A22', '#84A388']
+            }]
+        },
+        options: { plugins: { legend: { labels: { font: { family: 'Inter' } } } } }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Product blockchain history')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Control room</div><h4 class="mb-0" style="font-family: var(--font-display);">Blockchain history — <span class="mono" th:text="${productCode}"></span></h4></div>
+        <div class="p-4">
+            <div class="card-agro p-4">
+                <div class="chain-link ms-2" th:each="b : ${blocks}">
+                    <div class="mb-4">
+                        <span class="badge badge-block mb-1" th:text="${b.transactionType}"></span>
+                        <p class="mb-1 small text-muted" th:text="${b.timestamp}"></p>
+                        <p class="mb-1 mono small"><strong>Hash:</strong> <span th:text="${b.currentHash}"></span></p>
+                        <p class="mb-1 mono small"><strong>Prev hash:</strong> <span th:text="${b.previousHash}"></span></p>
+                        <p class="mb-1 mono small"><strong>Signature:</strong> <span th:text="${#strings.abbreviate(b.digitalSignature, 40)}"></span></p>
+                        <p class="mb-1 small" th:if="${b.payloadEncrypted}">
+                            <span class="badge bg-success">ML-KEM + AES-GCM</span>
+                            Encapsulation: <code th:text="${#strings.abbreviate(b.kemEncapsulation, 24)}"></code>
+                        </p>
+                        <pre class="small mb-2 p-2 bg-light" style="white-space:pre-wrap;" th:if="${b.displayPayload}" th:text="${b.displayPayload}"></pre>
+                        <p class="mb-0"><strong>Status:</strong> <span class="badge bg-success" th:text="${b.status}"></span></p>
+                    </div>
+                </div>
+                <p class="text-muted" th:if="${blocks.isEmpty()}">No blockchain records for this product.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

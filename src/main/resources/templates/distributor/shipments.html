@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('My shipments')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Distribution</div><h4 class="mb-0" style="font-family: var(--font-display);">My shipments</h4></div>
+        <div class="p-4">
+            <div class="alert alert-success py-2 small" th:if="${param.shipped}">Shipment created and a new blockchain block was appended.</div>
+            <div class="alert alert-success py-2 small" th:if="${param.delivered}">Delivery confirmed and blockchain updated.</div>
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0" th:if="${!shipments.isEmpty()}">
+                    <thead><tr><th>Product</th><th>Retailer</th><th>Vehicle</th><th>Destination</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                    <tr th:each="s : ${shipments}">
+                        <td class="mono" th:text="${s.product.productCode}"></td>
+                        <td th:text="${s.retailer != null ? s.retailer.fullName + ' (' + s.retailer.email + ')' : 'Unassigned (legacy shipment)'}"></td>
+                        <td th:text="${s.vehicleNumber}"></td>
+                        <td th:text="${s.destination}"></td>
+                        <td><span class="badge" th:classappend="${s.deliveryStatus == 'DELIVERED'} ? 'bg-success' : 'bg-warning text-dark'" th:text="${s.deliveryStatus}"></span></td>
+                        <td>
+                            <form th:if="${s.deliveryStatus != 'DELIVERED'}" th:action="@{'/distributor/deliver/' + ${s.id}}" method="post">
+                                <button class="btn btn-sm btn-outline-success">Mark delivered</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" th:if="${shipments.isEmpty()}">
+                    <img th:src="@{/images/empty-state.svg}" alt=""/>
+                    <p class="empty-state-title">No shipments yet</p>
+                    <p>Ship a product from the pickup list to see it tracked here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Ship product')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Distribution</div><h4 class="mb-0" style="font-family: var(--font-display);">Ship <span class="mono" th:text="${productCode}"></span></h4></div>
+        <div class="p-4">
+            <div class="alert alert-danger py-2 small" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+            <div class="card-agro p-4" style="max-width:640px;">
+                <div class="alert alert-warning py-2 small" th:if="${retailers.isEmpty()}">
+                    No active, approved retailer accounts are available. Ask an administrator to create or approve a retailer account before shipping.
+                </div>
+                <form th:action="@{'/distributor/ship/' + ${productCode}}" method="post">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Vehicle number</label>
+                            <input type="text" name="vehicleNumber" class="form-control" required/></div>
+                        <div class="col-md-6"><label class="form-label">Driver name</label>
+                            <input type="text" name="driverName" class="form-control" required/></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Driver contact</label>
+                            <input type="text" name="driverContact" class="form-control" required/></div>
+                        <div class="col-md-6"><label class="form-label">GPS coordinates</label>
+                            <input type="text" name="gpsCoordinates" class="form-control" placeholder="lat,long"/></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Shipping date</label>
+                            <input type="date" name="shippingDate" class="form-control" required/></div>
+                        <div class="col-md-6"><label class="form-label">Deliver to retailer</label>
+                            <select name="retailerId" class="form-select" required th:disabled="${retailers.isEmpty()}">
+                                <option value="">Select retailer</option>
+                                <option th:each="retailer : ${retailers}" th:value="${retailer.id}"
+                                        th:text="${retailer.fullName + ' (' + retailer.email + ')'}"></option>
+                            </select></div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6"><label class="form-label">Destination</label>
+                            <input type="text" name="destination" class="form-control" required/></div>
+                        <div class="col-md-6"><label class="form-label">Warehouse</label>
+                            <input type="text" name="warehouse" class="form-control" required/></div>
+                    </div>
+                    <button type="submit" class="btn btn-agro w-100" th:disabled="${retailers.isEmpty()}">Dispatch &amp; append blockchain block</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<div th:replace="~{fragments/head :: head('Register')}"></div>
+<body>
+<div class="row g-0 auth-shell">
+    <div class="col-lg-5 d-none d-lg-block auth-art-pane">
+        <img th:src="@{/images/auth-panel.svg}" alt="Illustration of a ledger book, a verification seal, and a signing key"/>
+        <div class="auth-art-caption">
+            <span class="section-eyebrow">New account</span>
+            <h3>Two key pairs, generated instantly.</h3>
+            <p>ML-KEM for secure key exchange and ML-DSA for signing — both created the moment you register,
+                no separate setup step.</p>
+        </div>
+    </div>
+    <div class="col-lg-7 auth-form-pane">
+        <div style="max-width:560px; width:100%;">
+            <a th:href="@{/}" class="d-inline-block mb-4 text-decoration-none">
+                <span style="font-family: var(--font-display); font-weight:600; color: var(--ink);">AgroQuantum<span style="color:var(--harvest);">Ledger</span></span>
+            </a>
+            <span class="section-eyebrow">New ledger account</span>
+            <h2 class="mt-1 mb-1" style="font-size:1.7rem;">Who's registering?</h2>
+            <p class="text-muted small mb-4">Register for the part you play in the supply chain. Distributor and
+                retailer registrations become active after an administrator approves them.</p>
+
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <a th:href="@{/register/farmer}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-flower1"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">I'm a Farmer</h6>
+                        <p class="text-muted small mb-0">Register farms, crops and harvests, and generate traceable products.</p>
+                    </a>
+                </div>
+                <div class="col-sm-6">
+                    <a th:href="@{/register/customer}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-basket"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">I'm a Customer</h6>
+                        <p class="text-muted small mb-0">Search products, scan QR codes and trace their farm-to-shelf journey.</p>
+                    </a>
+                </div>
+                <div class="col-sm-6">
+                    <a th:href="@{/register/distributor}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-truck"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">I'm a Distributor</h6>
+                        <p class="text-muted small mb-0">Process and ship farm products. Your account will be active after admin approval.</p>
+                    </a>
+                </div>
+                <div class="col-sm-6">
+                    <a th:href="@{/register/retailer}" class="card-agro p-4 text-decoration-none text-dark d-block h-100">
+                        <div class="feature-icon-box mb-3"><i class="bi bi-shop"></i></div>
+                        <h6 class="fw-semibold" style="font-family: var(--font-display);">I'm a Retailer</h6>
+                        <p class="text-muted small mb-0">Receive and sell products. Your account will be active after admin approval.</p>
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-center small mt-4 mb-0 text-muted">
+                Already have an account? <a th:href="@{/login}">Log in</a>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

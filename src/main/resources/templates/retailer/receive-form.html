@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Receive product')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Retail</div><h4 class="mb-0" style="font-family: var(--font-display);">Receive <span class="mono" th:text="${productCode}"></span></h4></div>
+        <div class="p-4">
+            <div class="alert alert-danger py-2 small" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+            <div class="card-agro p-4" style="max-width:560px;">
+                <form th:action="@{'/retailer/receive/' + ${productCode}}" method="post">
+                    <div class="mb-3"><label class="form-label">Selling price</label>
+                        <input type="number" step="0.01" name="sellingPrice" class="form-control" required/></div>
+                    <div class="mb-3"><label class="form-label">Stock quantity</label>
+                        <input type="number" name="stockQuantity" class="form-control" required/></div>
+                    <div class="mb-3"><label class="form-label">Shelf location</label>
+                        <input type="text" name="shelfLocation" class="form-control"/></div>
+                    <button type="submit" class="btn btn-agro w-100">Receive &amp; append blockchain block</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

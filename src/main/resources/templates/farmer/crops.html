@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('My crops')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro d-flex justify-content-between align-items-center">
+            <div><div class="section-eyebrow">Farm records</div><h4 class="mb-0" style="font-family: var(--font-display);">My crops</h4></div>
+            <a th:href="@{/farmer/crops/new}" class="btn btn-agro btn-sm"><i class="bi bi-plus-lg me-1"></i>Register crop</a>
+        </div>
+        <div class="p-4">
+            <div class="alert alert-success" role="alert" th:if="${successMessage}" th:text="${successMessage}"></div>
+            <div class="card-agro p-3">
+                <table class="table align-middle mb-0" th:if="${!crops.isEmpty()}">
+                    <thead><tr><th>Crop</th><th>Variety</th><th>Farm</th><th>Sowing date</th><th>Expected harvest</th><th>Method</th></tr></thead>
+                    <tbody>
+                    <tr th:each="c : ${crops}">
+                        <td class="fw-semibold" th:text="${c.cropName}"></td>
+                        <td th:text="${c.cropVariety}"></td>
+                        <td th:text="${c.farm.farmName}"></td>
+                        <td th:text="${c.sowingDate}"></td>
+                        <td th:text="${c.expectedHarvestDate}"></td>
+                        <td th:text="${c.cultivationMethod}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" th:if="${crops.isEmpty()}">
+                    <img th:src="@{/images/empty-state.svg}" alt=""/>
+                    <p class="empty-state-title">No crops yet</p>
+                    <p>Crops are listed for farms owned by your signed-in farmer account. Register a crop against one of your farms to get started.</p>
+                    <a th:href="@{/farmer/crops/new}" class="btn btn-agro btn-sm">Register crop</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

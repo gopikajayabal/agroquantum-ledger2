@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<div th:replace="~{fragments/head :: head('Search products')}"></div>
+<body>
+<div class="d-flex dashboard-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="flex-grow-1">
+        <div class="topbar-agro"><div class="section-eyebrow">Shopper</div><h4 class="mb-0" style="font-family: var(--font-display);">Search products</h4></div>
+        <div class="p-4">
+            <form th:action="@{/customer/search}" method="get" class="d-flex mb-4" style="max-width:420px;">
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control me-2" placeholder="Product code..."/>
+                <button class="btn btn-agro">Search</button>
+            </form>
+            <div class="row g-4" th:if="${!products.isEmpty()}">
+                <div class="col-md-4" th:each="p : ${products}">
+                    <div class="card-agro p-3">
+                        <p class="mono small mb-1" th:text="${p.productCode}"></p>
+                        <span class="badge badge-block mb-2" th:text="${p.currentStage}"></span>
+                        <p class="mb-2" th:if="${p.price}">Price: <strong th:text="${p.price}"></strong></p>
+                        <a th:href="@{'/product/trace/' + ${p.productCode}}" class="btn btn-sm btn-outline-success w-100">View journey</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-agro empty-state" th:if="${products.isEmpty()}">
+                <img th:src="@{/images/empty-state.svg}" alt=""/>
+                <p class="empty-state-title">No matching products</p>
+                <p>Try a different product code, or leave the search blank to browse everything available.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
